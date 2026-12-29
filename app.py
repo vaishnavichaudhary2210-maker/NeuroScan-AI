@@ -27,7 +27,15 @@ BASE_DIR = Path(__file__).resolve().parent
 
 MODEL_PATH = BASE_DIR / "models" / "brain_tumor_mobilenetv2_final.h5"
 
-BRAIN_IMAGE_PATH = BASE_DIR / "assets" / "brain_ai_visual.png"
+if not MODEL_PATH.exists():
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    import urllib.request
+    urllib.request.urlretrieve(
+        "https://github.com/vaishnavichaudhary2210-maker/NeuroScan-AI/releases/download/v1.0/brain_tumor_mobilenetv2_final.h5",
+        MODEL_PATH,
+    )
+
+BRAIN_IMAGE_PATH = BASE_DIR / "brain_ai_visual.png"
 
 
 # ============================================================
